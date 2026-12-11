@@ -1,0 +1,237 @@
+:root {
+  --bg: #0d0e11;
+  --panel: #16181d;
+  --panel-alt: #1e2128;
+  --border: #2c313c;
+  --lime: #d8fa00;
+  --orange: #ff6b00;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --danger: #ef4444;
+  --success: #22c55e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: radial-gradient(circle at top right, #1b1f29 0%, var(--bg) 55%);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.crt-overlay {
+  position: fixed; inset: 0; pointer-events: none; z-index: 50;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02) 0px,
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+}
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  padding: 14px 28px; background: rgba(13, 14, 17, 0.92);
+  border-bottom: 2px solid var(--border); position: sticky; top: 0; z-index: 20;
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.badge-live {
+  background: var(--lime); color: #000; font-weight: 800; font-size: 12px;
+  padding: 4px 10px; clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+}
+.brand h1 { font-family: 'Chakra Petch', sans-serif; font-size: 24px; letter-spacing: 1px; }
+.brand h1 span { color: var(--lime); }
+
+.stats { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.stat-box {
+  background: var(--panel); border: 1px solid var(--border);
+  padding: 6px 12px; border-radius: 6px; text-align: center;
+}
+.stat-box span { display: block; font-size: 10px; color: var(--muted); }
+.stat-box strong { font-family: 'Chakra Petch', sans-serif; font-size: 17px; color: var(--lime); }
+
+.container { max-width: 1060px; margin: 26px auto; padding: 0 18px; }
+
+.guess-panel { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.input-wrapper { position: relative; flex: 1; min-width: 260px; }
+
+input {
+  width: 100%; padding: 14px 16px; background: var(--panel);
+  border: 2px solid var(--border); border-radius: 8px; color: var(--text);
+  font-size: 15px; outline: none; transition: border-color .2s;
+}
+input:focus { border-color: var(--lime); }
+
+.autocomplete-list {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0;
+  background: var(--panel-alt); border: 1px solid var(--lime);
+  border-radius: 8px; max-height: 240px; overflow-y: auto; z-index: 30; list-style: none;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+.autocomplete-list li {
+  padding: 10px 14px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid var(--border); transition: background .15s;
+}
+.autocomplete-list li:hover,
+.autocomplete-list li.active { background: rgba(216, 250, 0, 0.16); color: var(--lime); }
+.autocomplete-list li small { color: var(--muted); font-size: 12px; }
+.hidden { display: none !important; }
+
+.btn {
+  padding: 12px 18px; border: none; font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700; font-size: 14px; cursor: pointer; text-transform: uppercase;
+  clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%); transition: transform .15s, filter .15s;
+}
+.btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+.btn-primary { background: var(--lime); color: #000; }
+.btn-secondary { background: var(--orange); color: #fff; }
+.btn-ghost { background: var(--panel-alt); color: var(--muted); }
+
+.progress-bar-wrap {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 18px; font-size: 14px; color: var(--muted);
+}
+.stage-tag {
+  background: rgba(255, 107, 0, 0.15); color: var(--orange);
+  border: 1px solid var(--orange); padding: 4px 10px; border-radius: 4px; font-weight: 700;
+}
+
+.clues-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 16px;
+}
+.clue-card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+  overflow: hidden; transition: border-color .3s, transform .25s;
+}
+.clue-card.unlocked { border-color: var(--lime); animation: fadeIn .3s ease; }
+@keyframes fadeIn { from { opacity: 0.6; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.clue-header {
+  display: flex; justify-content: space-between; padding: 10px 14px;
+  background: var(--panel-alt); font-family: 'Chakra Petch', sans-serif; font-size: 12px;
+}
+.clue-header span { color: var(--lime); font-weight: 700; }
+.clue-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; min-height: 170px; }
+
+.clue-item {
+  background: rgba(255,255,255,0.03); padding: 8px 10px; border-radius: 6px;
+  border-left: 3px solid var(--orange);
+}
+.clue-item span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.clue-item strong { font-size: 14px; line-height: 1.35; }
+
+.lock-msg {
+  margin: auto; text-align: center; color: var(--muted); font-size: 13px; padding: 16px;
+}
+
+.weapon-box { display: flex; align-items: center; gap: 10px; }
+.weapon-box img {
+  width: 58px; height: 58px; object-fit: contain;
+  background: #0b0c0e; border: 1px solid var(--lime); border-radius: 8px; padding: 4px;
+}
+
+.history-section { margin-top: 26px; }
+.history-section h3 {
+  font-family: 'Chakra Petch', sans-serif; font-size: 14px; color: var(--muted); margin-bottom: 10px;
+}
+.history-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.empty-history { color: var(--muted); font-size: 13px; }
+.history-chip {
+  padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 600;
+  background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); color: #fca5a5;
+}
+.history-chip.win {
+  background: rgba(34, 197, 94, 0.15); border-color: var(--success); color: #86efac;
+}
+
+.modal {
+  position: fixed; inset: 0; background: rgba(0, 0, 0, 0.84);
+  display: flex; align-items: center; justify-content: center; z-index: 40; padding: 16px;
+}
+.modal-card {
+  background: var(--panel); border: 2px solid var(--lime); border-radius: 12px;
+  max-width: 430px; width: 100%; padding: 24px; text-align: center;
+}
+.modal-badge {
+  display: inline-block; background: var(--lime); color: #000; font-weight: 800;
+  font-size: 12px; padding: 4px 10px; margin-bottom: 12px;
+}
+.modal-card img {
+  width: 140px; height: 140px; object-fit: cover; border-radius: 12px;
+  border: 2px solid var(--orange); margin: 8px auto 14px; display: block; background: #0d0e11;
+}
+.modal-card h2 { font-family: 'Chakra Petch', sans-serif; font-size: 24px; margin-bottom: 8px; }
+.modal-card p { color: var(--muted); font-size: 14px; line-height: 1.5; margin-bottom: 18px; }
+/* Local clue symbols and resilient result card */
+.clue-item strong { display: flex; align-items: center; gap: 7px; overflow-wrap: anywhere; }
+.clue-icon { width: 21px; height: 21px; flex: 0 0 21px; color: var(--lime); }
+.icon-fire { color: #ff773b; }.icon-ice { color: #8adfff; }.icon-electric { color: #ffe45c; }.icon-physical { color: #ffc78c; }.icon-ether { color: #d9a3ff; }.icon-wind { color: #79f4cd; }
+.icon-attack { color: #ff9675; }.icon-stun { color: #ffd15c; }.icon-anomaly { color: #cc9dff; }.icon-defense { color: #8adfff; }.icon-support { color: #a9f07c; }.icon-rupture { color: #f5a0ae; }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform:none; filter:none; }
+[hidden] { display: none !important; }
+.guess-message { color: #ffbb8c; font-size: 13px; margin: 0 0 10px; }
+.guess-message:empty { display:none; }
+.modal-card img { width: min(240px, 100%); height: 220px; object-fit: contain; }
+.modal-card .portrait-status { padding: 20px 10px; border: 1px dashed var(--border); }
+.modal { overflow-y:auto; }
+.modal-card { max-height: calc(100dvh - 32px); overflow-y:auto; }
+@media(max-width: 500px){.topbar{padding:12px 14px;position:static}.input-wrapper{min-width:100%}.guess-panel .btn{flex:1;padding:12px 8px}.clues-grid{grid-template-columns:1fr}.container{margin-top:16px}.modal-card{padding:16px}}
+
+/* New Eridu signal board */
+body { background: linear-gradient(rgba(8,10,13,.08),rgba(8,10,13,.28)), url('../assets/visuals/background.webp') center / cover fixed, var(--bg); }
+.container { max-width: 1160px; }
+.intro-panel { display:grid; grid-template-columns: 1fr 280px; min-height: 210px; margin-bottom: 22px; overflow:hidden; background: linear-gradient(110deg,#252a1d 0%,#171a1c 55%,#15191b 100%); border: 1px solid #485329; border-radius: 14px; position:relative; }
+.intro-panel::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.12; background: repeating-linear-gradient(135deg,transparent 0 16px,#d8fa00 17px 18px,transparent 19px 34px); mask-image:linear-gradient(90deg,transparent 35%,black); }
+.intro-copy { padding: 35px 38px; position:relative; z-index:1; }
+.eyebrow { font: 700 11px 'Chakra Petch',sans-serif; letter-spacing: .16em; color:var(--orange); }
+.intro-copy h2 { font: 700 clamp(32px,5vw,58px)/1 'Chakra Petch',sans-serif; letter-spacing:.02em; margin:14px 0; }
+.intro-copy h2 em { color:var(--lime); font-style:normal; }
+.intro-copy p { color:#c5c9bc; font-size:14px; }
+.signal-art { position:relative; min-height:210px; display:grid; place-items:center; }
+.signal-fallback { width:100%;height:100%;display:grid;place-items:center; }
+.signal-gif { width:min(100%,260px);height:185px;object-fit:contain;position:relative;z-index:1; }
+.signal-ring { position:absolute; border:2px solid rgba(216,250,0,.45); border-radius:50%; width:180px; height:180px; }
+.ring-one { border-style:dashed; animation:signal-spin 35s linear infinite; }
+.ring-two { width:140px;height:140px;border-color:rgba(255,107,0,.65);border-left-color:transparent;transform:rotate(-25deg); }
+.signal-core { width:100px;height:100px;display:grid;place-items:center;background:var(--lime);color:#12150c;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);font:700 68px 'Chakra Petch',sans-serif;box-shadow:0 0 50px var(--lime); }
+.signal-caption { position:absolute;bottom:12px;font:700 10px 'Chakra Petch',sans-serif;letter-spacing:.18em;color:#a9b38b; }
+@keyframes signal-spin { to { transform:rotate(360deg); } }
+.clue-card { min-height:226px; box-shadow: 0 8px 28px rgba(0,0,0,.18); }
+.clue-card.unlocked { background:linear-gradient(145deg,#20251b,var(--panel) 70%); }
+.clue-card.locked { background:repeating-linear-gradient(135deg,#17191d 0 12px,#1a1c21 12px 13px); }
+.clue-header { border-bottom:1px solid var(--border); }
+.clue-header small { color:var(--muted); font-size:10px; }
+.clue-body { min-height:175px; justify-content:center; }
+.clue-item { min-height:60px; background:rgba(255,255,255,.045); }
+.clue-icon { object-fit:contain; }
+.class-sprite { width:25px;height:25px;flex:0 0 25px;display:inline-block;background-image:url('../assets/icons/classes/class-atlas.png');background-repeat:no-repeat;background-size:48.64px 97.28px; }
+.class-defense { background-position:3px -29px; }
+.class-attack { background-position:1px -52px; }
+.class-support { background-position:-23px -52px; }
+.class-stun { background-position:0 -74px; }
+.class-anomaly { background-position:-22px -74px; }
+.lower-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0 32px; }
+.extra-card { min-height:270px; padding:22px; border:1px solid var(--border); border-radius:12px; background:linear-gradient(150deg,#202329,var(--panel)); position:relative; overflow:hidden; }
+.extra-card h3 { font:700 22px 'Chakra Petch',sans-serif; margin:12px 0 7px; }
+.extra-card p { color:var(--muted);font-size:13px;line-height:1.45; }
+.extra-heading { display:flex;justify-content:space-between;align-items:center; }
+.deck-light { width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime); }
+.music-card label:not(.volume-label) { display:block; color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.1em;margin:18px 0 7px; }
+.music-card select { width:100%;padding:12px;color:var(--text);background:#101216;border:1px solid #475029;border-radius:6px;font:600 13px 'Inter',sans-serif; }
+.player-row { display:flex;align-items:center;gap:18px;margin-top:14px; }
+.player-row .btn { min-width:95px; }
+.volume-label { display:flex;align-items:center;gap:8px;color:var(--muted);font:700 11px 'Chakra Petch',sans-serif;flex:1; }
+.volume-label input { padding:0; width:100%; accent-color:var(--lime);border:0;background:none; }
+.music-card .music-status { margin-top:12px; min-height:19px; color:#bec6a4; }
+.briefing-card { background: radial-gradient(circle at 100% 100%,rgba(255,107,0,.12),transparent 50%),linear-gradient(150deg,#212327,var(--panel)); }
+.briefing-card ol { list-style:none;display:grid;gap:10px;margin-top:14px; }
+.briefing-card li { display:flex;align-items:center;gap:12px;font-size:13px;color:#c9cbd0; }
+.briefing-card li b { color:var(--lime);font:700 16px 'Chakra Petch',sans-serif; }
+.briefing-stamp { margin-top:21px;border-top:1px solid #484e3a;padding-top:11px;color:#aeb596;font:700 11px 'Chakra Petch',sans-serif;letter-spacing:.18em; }
+@media(max-width:700px){.intro-panel{grid-template-columns:1fr 160px}.intro-copy{padding:26px 22px}.signal-ring{width:130px;height:130px}.ring-two{width:105px;height:105px}.signal-core{width:75px;height:75px;font-size:52px}.lower-grid{grid-template-columns:1fr}}
+@media(max-width:500px){.intro-panel{grid-template-columns:1fr}.signal-art{display:none}.intro-copy h2{font-size:36px}.extra-card{padding:18px}}
+@media(prefers-reduced-motion:reduce){.ring-one{animation:none}}

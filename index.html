@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>INTER-KNOT — ZZZ Agent Guesser</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="crt-overlay"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge-live">INTER-KNOT</span>
+      <h1>AGENT<span>GUESSER</span></h1>
+    </div>
+    <div class="stats">
+      <div class="stat-box"><span>STREAK</span><strong id="streak">0</strong></div>
+      <div class="stat-box"><span>SCORE</span><strong id="score">0</strong></div>
+      <div class="stat-box"><span>BEST</span><strong id="best-score">0</strong></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro-panel" aria-label="Mission briefing">
+      <div class="intro-copy"><span class="eyebrow">NEW ERIDU / SIGNAL TRACE</span><h2>WHO'S THAT <em>AGENT?</em></h2><p>Decode the intel. Six guesses. Four clue tiers. One target.</p></div>
+      <div class="signal-art" aria-hidden="true"><div id="signal-fallback" class="signal-fallback"><span class="signal-ring ring-one"></span><span class="signal-ring ring-two"></span><span class="signal-core">?</span><span class="signal-caption">IDENTITY / UNKNOWN</span></div><img id="signal-gif" class="signal-gif" src="./assets/visuals/identity.gif" alt="" hidden></div>
+    </section>
+    <section class="guess-panel">
+      <div class="input-wrapper">
+        <input
+          aria-label="Agent name"
+          disabled
+          type="text"
+          id="guess-input"
+          placeholder="Type an agent name (e.g. Anby, Miyabi, Billy)..."
+          autocomplete="off"
+        />
+        <ul id="autocomplete-list" class="autocomplete-list hidden"></ul>
+      </div>
+      <button id="submit-btn" disabled class="btn btn-primary">GUESS</button>
+      <button id="next-clue-btn" disabled class="btn btn-secondary" title="Unlock next clue tier">NEXT CLUE</button>
+      <button id="skip-btn" disabled class="btn btn-ghost">GIVE UP</button>
+    </section>
+
+    <p id="guess-message" class="guess-message" role="status"></p>
+    <div class="progress-bar-wrap">
+      <span>Attempt: <strong id="attempts-count">0</strong> / 6</span>
+      <span id="stage-label" class="stage-tag">STAGE 1: HARD CLUE</span>
+    </div>
+
+    <section class="clues-grid">
+      <article class="clue-card unlocked" data-stage="1">
+        <div class="clue-header"><span>01. HARD CLUE</span><small>BASIC INTEL</small></div>
+        <div class="clue-body">
+          <div class="clue-item"><span>Specialty (Class)</span><strong id="clue-specialty">—</strong></div>
+          <div class="clue-item"><span>Gender</span><strong id="clue-gender">—</strong></div>
+        </div>
+      </article>
+
+      <article class="clue-card locked" id="stage-2-card" data-stage="2">
+        <div class="clue-header"><span>02. MEDIUM CLUE</span><small>PROFILE & ATTRIBUTE</small></div>
+        <div class="clue-body" id="stage-2-body">
+          <div class="lock-msg">Unlocks after 1st guess or via «Next Clue»</div>
+        </div>
+      </article>
+
+      <article class="clue-card locked" id="stage-3-card" data-stage="3">
+        <div class="clue-header"><span>03. STRONG CLUE</span><small>PATCH & FACTION</small></div>
+        <div class="clue-body" id="stage-3-body">
+          <div class="lock-msg">Unlocks after 3rd guess</div>
+        </div>
+      </article>
+
+      <article class="clue-card locked" id="stage-4-card" data-stage="4">
+        <div class="clue-header"><span>04. EXTRA INTEL</span><small>RANK & GEAR</small></div>
+        <div class="clue-body" id="stage-4-body">
+          <div class="lock-msg">Unlocks on 5th guess</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="history-section">
+      <h3>GUESS LOG</h3>
+      <div id="attempts-history" class="history-list">
+        <span class="empty-history">No attempts yet. Select an agent from the list above.</span>
+      </div>
+    </section>
+
+    <section class="lower-grid" aria-label="Game extras">
+      <article class="extra-card music-card">
+        <div class="extra-heading"><span class="eyebrow">RANDOM PLAY / AUDIO DECK</span><span class="deck-light" aria-hidden="true"></span></div>
+        <h3>BACKGROUND MUSIC</h3>
+        <p>Choose a track for the current session.</p>
+        <label for="music-track">TRACK SELECT</label>
+        <select id="music-track">
+          <option value="">No music</option>
+          <option value="deadly-interrogation">Deadly Interrogation · Jane Doe</option>
+          <option value="original-me">Original me · Astra Yao</option>
+          <option value="damidami">DamiDami · Lucia</option>
+          <option value="main-menu">Main menu · 60% Daily</option>
+          <option value="sixth-street">Sixth Street · 60% Daily - Leisure</option>
+        </select>
+        <div class="player-row"><button id="music-toggle" class="btn btn-secondary" type="button" disabled>PLAY</button><label class="volume-label" for="music-volume">VOL <input id="music-volume" type="range" min="0" max="100" value="45"></label></div>
+        <p id="music-status" class="music-status" role="status">Select a track to begin.</p>
+        <audio id="background-audio" loop preload="none"></audio>
+      </article>
+      <article class="extra-card briefing-card">
+        <span class="eyebrow">PROXY FIELD GUIDE / 01</span>
+        <h3>HOW TO TRACK A SIGNAL</h3>
+        <ol><li><b>01</b><span>Start with class and gender.</span></li><li><b>02</b><span>Each clue tier reveals two details.</span></li><li><b>03</b><span>Unlock intel with guesses or Next Clue. Earlier wins score more.</span></li></ol>
+        <div class="briefing-stamp">NO SIGNAL GOES UNTRACED</div>
+      </article>
+    </section>
+  </main>
+
+  <div id="result-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="result-name">
+    <div class="modal-card">
+      <div class="modal-badge" id="result-badge">SIGNAL CONFIRMED</div>
+      <img id="result-avatar" alt="Agent" hidden />
+      <p id="portrait-status" class="portrait-status" hidden></p>
+      <h2 id="result-name">Agent Name</h2>
+      <p id="result-desc"></p>
+      <button id="play-again-btn" class="btn btn-primary">NEXT CONTRACT</button>
+    </div>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

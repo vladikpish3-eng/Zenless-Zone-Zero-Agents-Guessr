@@ -1,0 +1,13 @@
+# Temporary copies extracted while preparing the site
+assets/incoming/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local dependencies and generated output
+node_modules/
+dist/
+build/
